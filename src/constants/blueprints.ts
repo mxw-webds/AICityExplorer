@@ -1,0 +1,186 @@
+import type { WorldBlueprint, WorldTheme } from '../types/blueprint'
+
+export const FALLBACK_BLUEPRINTS: Record<WorldTheme, WorldBlueprint> = {
+  cyberpunk: {
+    version: '1.0.0',
+    seed: 123456,
+    world: {
+      name: 'Neo Tokyo',
+      theme: 'cyberpunk',
+      description: 'A rainy cyberpunk city prepared as a local fallback blueprint.',
+      size: 'large',
+      chunkSize: 100,
+    },
+    environment: {
+      time: 'night',
+      weather: 'rain',
+      fog: true,
+      temperature: 18,
+      skyStyle: 'neon',
+    },
+    roads: {
+      density: 0.8,
+      width: 4,
+      complexity: 0.7,
+    },
+    buildings: {
+      density: 0.9,
+      style: 'highrise',
+      minHeight: 20,
+      maxHeight: 150,
+      colorPalette: ['#00FFFF', '#FF00FF'],
+    },
+    landmarks: [],
+    discover: {
+      enabled: true,
+      eventRate: 0.05,
+      hiddenLocations: 3,
+    },
+  },
+  future_city: {
+    version: '1.0.0',
+    seed: 223344,
+    world: {
+      name: 'Aurora Grid',
+      theme: 'future_city',
+      description: 'A clean future city fallback blueprint with elevated infrastructure.',
+      size: 'large',
+      chunkSize: 100,
+    },
+    environment: {
+      time: 'day',
+      weather: 'sunny',
+      fog: false,
+      temperature: 24,
+      skyStyle: 'clear',
+    },
+    roads: {
+      density: 0.65,
+      width: 5,
+      complexity: 0.35,
+    },
+    buildings: {
+      density: 0.75,
+      style: 'sleek',
+      minHeight: 10,
+      maxHeight: 120,
+      colorPalette: ['#00A3FF', '#4DFFB8'],
+    },
+    landmarks: [],
+    discover: {
+      enabled: true,
+      eventRate: 0.05,
+      hiddenLocations: 3,
+    },
+  },
+  seaside_town: {
+    version: '1.0.0',
+    seed: 334455,
+    world: {
+      name: 'Blue Harbor',
+      theme: 'seaside_town',
+      description: 'A bright seaside fallback blueprint with open coastal streets.',
+      size: 'medium',
+      chunkSize: 100,
+    },
+    environment: {
+      time: 'sunset',
+      weather: 'cloudy',
+      fog: false,
+      temperature: 27,
+      skyStyle: 'coastal',
+    },
+    roads: {
+      density: 0.45,
+      width: 3,
+      complexity: 0.55,
+    },
+    buildings: {
+      density: 0.5,
+      style: 'lowrise',
+      minHeight: 3,
+      maxHeight: 20,
+      colorPalette: ['#3CCEFF', '#FFD166'],
+    },
+    landmarks: [],
+    discover: {
+      enabled: true,
+      eventRate: 0.05,
+      hiddenLocations: 3,
+    },
+  },
+  cultivation: {
+    version: '1.0.0',
+    seed: 445566,
+    world: {
+      name: 'Cloud Sect',
+      theme: 'cultivation',
+      description: 'A cultivation fallback blueprint with misty paths and spiritual landmarks.',
+      size: 'medium',
+      chunkSize: 100,
+    },
+    environment: {
+      time: 'day',
+      weather: 'cloudy',
+      fog: true,
+      temperature: 20,
+      skyStyle: 'mist',
+    },
+    roads: {
+      density: 0.35,
+      width: 2,
+      complexity: 0.8,
+    },
+    buildings: {
+      density: 0.45,
+      style: 'temple',
+      minHeight: 5,
+      maxHeight: 40,
+      colorPalette: ['#7EE081', '#D6F5C3'],
+    },
+    landmarks: [],
+    discover: {
+      enabled: true,
+      eventRate: 0.05,
+      hiddenLocations: 3,
+    },
+  },
+  steampunk: {
+    version: '1.0.0',
+    seed: 556677,
+    world: {
+      name: 'Iron Borough',
+      theme: 'steampunk',
+      description: 'A smoky steampunk fallback blueprint with brass towers and factories.',
+      size: 'medium',
+      chunkSize: 100,
+    },
+    environment: {
+      time: 'sunset',
+      weather: 'cloudy',
+      fog: true,
+      temperature: 16,
+      skyStyle: 'smoke',
+    },
+    roads: {
+      density: 0.6,
+      width: 4,
+      complexity: 0.5,
+    },
+    buildings: {
+      density: 0.7,
+      style: 'industrial',
+      minHeight: 10,
+      maxHeight: 60,
+      colorPalette: ['#C68A3D', '#6B4F2D'],
+    },
+    landmarks: [],
+    discover: {
+      enabled: true,
+      eventRate: 0.05,
+      hiddenLocations: 3,
+    },
+  },
+}
+
+export const DEFAULT_WORLD_BLUEPRINT = FALLBACK_BLUEPRINTS.cyberpunk
