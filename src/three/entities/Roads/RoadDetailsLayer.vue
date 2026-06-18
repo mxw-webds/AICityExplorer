@@ -30,7 +30,10 @@
       </TresMesh>
       <TresMesh :position="[0, 5.2, 0]">
         <TresSphereGeometry :args="[0.34, 12, 8]" />
-        <TresMeshBasicMaterial color="#FFD166" />
+        <TresMeshBasicMaterial
+          color="#FFD166"
+          :tone-mapped="false"
+        />
       </TresMesh>
     </TresGroup>
   </TresGroup>

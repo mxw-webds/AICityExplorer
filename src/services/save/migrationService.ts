@@ -11,6 +11,9 @@ export function migrateSaveFile(value: unknown): SaveFile | null {
     ...value,
     version: SAVE_FILE_VERSION,
     discover: normalizeDiscoverState(value.discover),
+    screenshots: normalizeScreenshots(value),
+    shareHistory: normalizeShareHistory(value),
+    importHistory: normalizeImportHistory(value),
   }
 }
 
@@ -49,6 +52,18 @@ function normalizeDiscoverState(discover: DiscoverStateSnapshot): DiscoverStateS
       : {},
     totalXp: typeof discover.totalXp === 'number' ? discover.totalXp : 0,
   }
+}
+
+function normalizeScreenshots(value: SaveFile): SaveFile['screenshots'] {
+  return Array.isArray(value.screenshots) ? value.screenshots : []
+}
+
+function normalizeShareHistory(value: SaveFile): SaveFile['shareHistory'] {
+  return Array.isArray(value.shareHistory) ? value.shareHistory : []
+}
+
+function normalizeImportHistory(value: SaveFile): SaveFile['importHistory'] {
+  return Array.isArray(value.importHistory) ? value.importHistory : []
 }
 
 function isTimestampRecord(value: unknown): value is Record<string, number> {

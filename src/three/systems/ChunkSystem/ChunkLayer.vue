@@ -13,6 +13,7 @@
       <BuildingsLayer
         :buildings="chunk.world.buildings"
         :detail-level="getChunkDetailLevel(chunk.id)"
+        :theme="chunk.world.theme"
       />
       <LandmarksLayer
         :landmarks="chunk.world.landmarks"

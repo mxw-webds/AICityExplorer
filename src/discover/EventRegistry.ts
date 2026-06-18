@@ -25,13 +25,13 @@ const EVENT_DEFINITIONS: Record<WorldTheme, EventDefinition[]> = {
     {
       id: 'CP002',
       title: 'AI 信徒集会',
-      description: '地下人群围着闪烁的合成神像低声吟诵。',
+      description: '地下人群围着闪烁的合成神像低声祈祷。',
       rarity: 'legendary',
     },
     {
       id: 'CP003',
       title: '地下黑市',
-      description: '狭窄市场在全息棚布下交易违禁硬件。',
+      description: '狭窄市场在全息帷幕下交易违禁硬件。',
       rarity: 'common',
     },
     {

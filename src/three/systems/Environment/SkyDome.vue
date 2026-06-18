@@ -1,18 +1,10 @@
 <template>
-  <TresMesh :scale="sky.scale">
-    <TresSphereGeometry :args="sky.geometryArgs" />
-    <TresShaderMaterial
-      :depth-write="false"
-      :fragment-shader="sky.fragmentShader"
-      :side="sky.side"
-      :uniforms="sky.uniforms"
-      :vertex-shader="sky.vertexShader"
-    />
-  </TresMesh>
+  <primitive :object="skyMesh" />
 </template>
 
 <script setup lang="ts">
-import { watch } from 'vue'
+import { Mesh, ShaderMaterial, SphereGeometry } from 'three'
+import { onBeforeUnmount, watch } from 'vue'
 
 import { SkySystem } from './SkySystem'
 
@@ -22,6 +14,17 @@ const props = defineProps<{
 }>()
 
 const sky = new SkySystem(props.topColor, props.bottomColor)
+const geometry = new SphereGeometry(...sky.geometryArgs)
+const material = new ShaderMaterial({
+  depthWrite: false,
+  fragmentShader: sky.fragmentShader,
+  side: sky.side,
+  uniforms: sky.uniforms,
+  vertexShader: sky.vertexShader,
+})
+const skyMesh = new Mesh(geometry, material)
+
+skyMesh.scale.set(...sky.scale)
 
 watch(
   () => [props.topColor, props.bottomColor] as const,
@@ -35,4 +38,9 @@ watch(
     }
   },
 )
+
+onBeforeUnmount(() => {
+  geometry.dispose()
+  material.dispose()
+})
 </script>

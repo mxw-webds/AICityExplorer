@@ -8,9 +8,10 @@
     >
       <TresPlaneGeometry :args="[road.width, road.length]" />
       <TresMeshStandardMaterial
+        name="wet-surface-road"
         :color="getRoadColor(road.type)"
-        :metalness="0.05"
-        :roughness="0.78"
+        :metalness="0.1"
+        :roughness="0.8"
       />
     </TresMesh>
     <RoadDetailsLayer

@@ -11,6 +11,16 @@ const routes: RouteRecordRaw[] = [
     name: 'world',
     component: () => import('../pages/World/WorldPage.vue'),
   },
+  {
+    path: '/album',
+    name: 'album',
+    component: () => import('../pages/Album/AlbumView.vue'),
+  },
+  {
+    path: '/share',
+    name: 'share',
+    component: () => import('../pages/Share/ShareView.vue'),
+  },
 ]
 
 export function createAppRouter() {

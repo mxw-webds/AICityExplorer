@@ -34,6 +34,9 @@ export function createSaveFile(input: CreateSaveFileInput): SaveFile {
     },
     player: input.player,
     discover: input.discover,
+    screenshots: input.screenshots ?? [],
+    shareHistory: input.shareHistory ?? [],
+    importHistory: input.importHistory ?? [],
   }
 }
 

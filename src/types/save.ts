@@ -1,6 +1,8 @@
 import type { WorldBlueprint } from './blueprint'
 import type { DiscoverStateSnapshot } from './discover'
 import type { PlayerData } from './player'
+import type { ScreenshotRecord } from './screenshot'
+import type { WorldImportHistoryEntry, WorldShareHistoryEntry } from './share'
 
 export const SAVE_FILE_VERSION = '1.0.0'
 
@@ -10,6 +12,9 @@ export interface SaveFile {
   world: WorldSave
   player: PlayerData
   discover: DiscoverStateSnapshot
+  screenshots: ScreenshotRecord[]
+  shareHistory: WorldShareHistoryEntry[]
+  importHistory: WorldImportHistoryEntry[]
 }
 
 export interface SaveMeta {
@@ -31,5 +36,8 @@ export interface CreateSaveFileInput {
   blueprint: WorldBlueprint
   player: PlayerData
   discover: DiscoverStateSnapshot
+  screenshots?: ScreenshotRecord[]
+  shareHistory?: WorldShareHistoryEntry[]
+  importHistory?: WorldImportHistoryEntry[]
   gameVersion: string
 }
